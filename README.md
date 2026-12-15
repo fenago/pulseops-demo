@@ -6,6 +6,22 @@ Self-contained full-stack web application (**Node.js 22 + built-in SQLite + REST
 - **GitHub Codespaces ready** — click **Code → Codespaces → Create codespace on main**, run `npm start`, and preview the live app on port `3000`.
 - **1-Click Netlify deploy ready** — `netlify.toml` publishes `public/` and routes `/api/*` straight to `netlify/functions/api.mjs` using Node 22 built-in SQLite (`/tmp/pulseops.db`, auto-seeded on cold start).
 
+## Student Course Materials (Slides & Lab Guide)
+
+- **Live Deployed App:** [https://pulseops21.netlify.app/](https://pulseops21.netlify.app/)
+- **1-Click GitHub Codespaces Launch:** [https://codespaces.new/fenago/pulseops-demo](https://codespaces.new/fenago/pulseops-demo)
+- **Student Lab Guide (All 5 Modules + Capstone):** [`LAB_GUIDE.md`](./LAB_GUIDE.md)
+
+### Day 2 Slide Decks (PDF Downloads)
+
+| Module | Slide Deck (PDF) |
+|---|---|
+| **Module 1** | [01 — Codebase Architecture Analysis & Token-Saving Knowledge Maps](./slides/01_Day2_M1_Codebase_Architecture_and_Knowledge_Maps.pdf) |
+| **Module 2** | [02 — Specialist Subagents, Multi-Agent Workflows & Reusable Skills](./slides/02_Day2_M2_Specialist_Subagents_and_Skills.pdf) |
+| **Module 3** | [03 — Claude Code Plugins: Packaging & Distributing Team Capability](./slides/03_Day2_M3_Claude_Code_Plugins.pdf) |
+| **Module 4** | [04 — Full-Stack Feature Loop, Root-Cause Debugging & Independent Review](./slides/04_Day2_M4_Full_Stack_Feature_Debug_and_Review.pdf) |
+| **Module 5** | [05 — Enterprise Alignment, Capstone Launch & Future of Work](./slides/05_Day2_M5_Enterprise_Alignment_Capstone_and_Close.pdf) |
+
 ## Quick Start (Codespaces or Local)
 
 ```bash
