@@ -1,9 +1,9 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const ROOT_DIR = path.resolve(__dirname, '..');
+const CONFIG_FILE_PATH = fileURLToPath(import.meta.url);
+const CONFIG_DIR = path.dirname(CONFIG_FILE_PATH);
+const ROOT_DIR = path.resolve(CONFIG_DIR, '..');
 
 export const IS_SERVERLESS = Boolean(
   process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME
