@@ -1,0 +1,14 @@
+{
+  "name": "pulseops-arch-kit",
+  "version": "1.0.0",
+  "description": "Token-saving Codebase Knowledge Map + Architecture Auditor plugin bundle for engineering teams.",
+  "author": {
+    "name": "Global Relay Engineering Enablement"
+  },
+  "keywords": [
+    "architecture",
+    "knowledge-map",
+    "token-saving",
+    "code-review"
+  ]
+}

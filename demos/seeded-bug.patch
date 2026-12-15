@@ -1,0 +1,22 @@
+diff --git a/src/services/incidentService.js b/src/services/incidentService.js
+index 1111111..2222222 100644
+--- a/src/services/incidentService.js
++++ b/src/services/incidentService.js
+@@ -52,7 +52,7 @@ export function getIncidentsList(db, filters = {}, nowMs = Date.now()) {
+     evaluateIncidentSla(row, nowMs)
+   );
+   if (filters.sla === 'breached') {
+-    rows = rows.filter((r) => r.sla_breached);
++    rows = rows.filter((r) => r.sla_breached && r.severity === 'P1');
+   } else if (filters.sla === 'at_risk') {
+     rows = rows.filter((r) => r.sla_state === 'at_risk');
+   }
+@@ -162,7 +162,7 @@ export function updateIncident(db, id, payload, nowIso = new Date().toISOString(
+   if (nextOwner !== existing.owner) changes.push(`owner ${existing.owner} -> ${nextOwner}`);
+   if (note) changes.push(`note: ${note}`);
+ 
+-  if (changes.length > 0) {
++  if (changes.length > 0 && nextStatus !== 'mitigated') {
+     appendAuditEvent(db, {
+       incident_id: id,
+       actor,

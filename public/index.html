@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseOps — Enterprise SLA & Incident Command Center</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">PO</div>
+        <div>
+          <h1>PulseOps</h1>
+          <p class="subtitle">Enterprise Client SLA &amp; Incident Command Center · SQLite Full-Stack</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="runtimeBadge" class="badge badge-neutral">SQLite Ready</span>
+        <button id="openCreateBtn" class="btn btn-primary">+ New Incident</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" aria-label="Operational KPIs">
+      <article class="kpi-card">
+        <span class="kpi-label">Active Incidents</span>
+        <strong id="kpiActive" class="kpi-value">--</strong>
+        <span id="kpiTotal" class="kpi-sub">Total tracked: --</span>
+      </article>
+      <article class="kpi-card kpi-danger">
+        <span class="kpi-label">Active P1 Critical</span>
+        <strong id="kpiP1" class="kpi-value">--</strong>
+        <span class="kpi-sub">60m base · 45m Platinum SLA</span>
+      </article>
+      <article class="kpi-card kpi-warn">
+        <span class="kpi-label">SLA Breached (Active)</span>
+        <strong id="kpiBreached" class="kpi-value">--</strong>
+        <span id="kpiAtRisk" class="kpi-sub">At risk: --</span>
+      </article>
+      <article class="kpi-card kpi-ok">
+        <span class="kpi-label">Resolved SLA Compliance</span>
+        <strong id="kpiCompliance" class="kpi-value">--%</strong>
+        <span id="kpiResolved" class="kpi-sub">Resolved: --</span>
+      </article>
+    </section>
+
+    <section class="toolbar">
+      <input id="searchInput" type="search" placeholder="Search ID, account, title, channel, or owner..." />
+      <select id="severityFilter" aria-label="Filter by severity">
+        <option value="all">All Severities</option>
+        <option value="P1">P1 — Critical</option>
+        <option value="P2">P2 — High</option>
+        <option value="P3">P3 — Medium</option>
+        <option value="P4">P4 — Low</option>
+      </select>
+      <select id="statusFilter" aria-label="Filter by status">
+        <option value="all">All Statuses</option>
+        <option value="open">Open</option>
+        <option value="investigating">Investigating</option>
+        <option value="mitigated">Mitigated</option>
+        <option value="resolved">Resolved</option>
+      </select>
+      <select id="slaFilter" aria-label="Filter by SLA state">
+        <option value="all">All SLA States</option>
+        <option value="breached">SLA Breached</option>
+        <option value="at_risk">SLA At Risk</option>
+      </select>
+      <select id="accountFilter" aria-label="Filter by enterprise account">
+        <option value="all">All Accounts</option>
+      </select>
+    </section>
+
+    <section class="workspace">
+      <div class="table-panel">
+        <div class="panel-header">
+          <h2>Live Incident Queue</h2>
+          <span id="queueCount" class="muted">Loading...</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID &amp; Incident</th>
+                <th>Account &amp; Tier</th>
+                <th>Severity</th>
+                <th>Status</th>
+                <th>SLA Clock</th>
+                <th>Owner</th>
+              </tr>
+            </thead>
+            <tbody id="incidentTableBody">
+              <tr><td colspan="6" class="empty-row">Loading incidents from SQLite...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside class="detail-panel" id="detailPanel">
+        <div class="panel-header">
+          <h2 id="detailTitle">Select an Incident</h2>
+          <span id="detailId" class="mono muted"></span>
+        </div>
+        <div id="detailEmpty" class="detail-empty">
+          Click any incident row to inspect its SLA calculation, update status or owner, and review the immutable SQLite audit trail.
+        </div>
+        <div id="detailContent" class="detail-content hidden">
+          <div class="detail-meta">
+            <span id="detailSeverity" class="pill"></span>
+            <span id="detailStatus" class="pill"></span>
+            <span id="detailSla" class="pill"></span>
+          </div>
+          <p id="detailAccount" class="detail-account"></p>
+          <p id="detailSummary" class="detail-summary"></p>
+
+          <form id="updateForm" class="update-form">
+            <h3>Update Incident (Audited)</h3>
+            <div class="form-row">
+              <label>
+                Status
+                <select id="editStatus">
+                  <option value="open">open</option>
+                  <option value="investigating">investigating</option>
+                  <option value="mitigated">mitigated</option>
+                  <option value="resolved">resolved</option>
+                </select>
+              </label>
+              <label>
+                Severity
+                <select id="editSeverity">
+                  <option value="P1">P1</option>
+                  <option value="P2">P2</option>
+                  <option value="P3">P3</option>
+                  <option value="P4">P4</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              Owner
+              <input id="editOwner" type="text" required />
+            </label>
+            <label>
+              Audit Note
+              <input id="editNote" type="text" placeholder="e.g., Deployed worker scaling fix" />
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Save &amp; Log Audit</button>
+              <span id="updateFeedback" class="feedback"></span>
+            </div>
+          </form>
+
+          <div class="audit-section">
+            <h3>Immutable Audit Timeline</h3>
+            <ul id="auditList" class="audit-list"></ul>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <dialog id="createModal" class="modal">
+    <form id="createForm" class="modal-card">
+      <div class="modal-header">
+        <h2>Log New Enterprise Incident</h2>
+        <button type="button" id="closeModalBtn" class="btn-icon" aria-label="Close">&times;</button>
+      </div>
+      <label>
+        Enterprise Account
+        <select id="newAccount" required></select>
+      </label>
+      <label>
+        Title
+        <input id="newTitle" type="text" required minlength="4" placeholder="e.g., Legal Hold Export Queue Backpressure" />
+      </label>
+      <label>
+        Summary
+        <textarea id="newSummary" rows="3" required minlength="6" placeholder="Describe customer impact, affected region, and observed evidence..."></textarea>
+      </label>
+      <div class="form-row">
+        <label>
+          Severity
+          <select id="newSeverity">
+            <option value="P1">P1 — Critical</option>
+            <option value="P2" selected>P2 — High</option>
+            <option value="P3">P3 — Medium</option>
+            <option value="P4">P4 — Low</option>
+          </select>
+        </label>
+        <label>
+          Channel / Service
+          <input id="newChannel" type="text" value="Compliance Archive" required />
+        </label>
+      </div>
+      <label>
+        Owner
+        <input id="newOwner" type="text" value="On-Call SRE" required />
+      </label>
+      <p id="createError" class="error-text"></p>
+      <div class="modal-footer">
+        <button type="button" id="cancelModalBtn" class="btn btn-secondary">Cancel</button>
+        <button type="submit" class="btn btn-primary">Create Incident</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
